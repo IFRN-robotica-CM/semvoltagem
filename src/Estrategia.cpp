@@ -81,13 +81,13 @@ void Estrategia:: AtravessarObstaculo(){
 
 void Estrategia::iniciar() {
     Serial.begin(9600);
-    robo.configurar(false, false);
+    robo.configurar(false, true);
 }
 
 void Estrategia::executar() {
     // implementar condição para executar estrategias diferentes em determinadas condições
     // delay(500);
-    SeguirLinha();
+    sensorCor.lerSensores();
     // sensorLinha.printValores();
 
     // sensorLaser.lerLaser();

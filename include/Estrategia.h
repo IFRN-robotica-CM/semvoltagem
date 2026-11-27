@@ -2,6 +2,7 @@
 #include "Movimento.h"
 #include "SensorLaser.h"
 #include "Sonar.h"
+#include "SensorCor.h"
 
 class Estrategia
 {
@@ -10,6 +11,7 @@ private:
     Movimento movimento;
     SensorLaser sensorLaser;
     Sonar sonar;
+    SensorCor sensorCor;
     
 public:
     Estrategia(/* args */);

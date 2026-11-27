@@ -1,6 +1,7 @@
 #include "SensorLinha.h"
 #include "SensorLaser.h"
 #include "Sonar.h"
+#include "SensorCor.h"
 
 SensorLinha::SensorLinha(/* args */)
 {
@@ -24,6 +25,14 @@ Sonar::Sonar(/* args */)
 }
 
 Sonar::~Sonar()
+{
+}
+
+SensorCor::SensorCor(/* args */)
+{
+}
+
+SensorCor::~SensorCor()
 {
 }
 
@@ -70,4 +79,9 @@ void Sonar::lerSonar() {
 void Sonar::printValor() {
     Serial.println(ValorSonar);
     delay(100);
+}
+
+void SensorCor::lerSensores() {
+    valorCorEsq = robo.corEsq.getHSV();
+    valorCorDir = robo.corDir.getHSV();
 }
