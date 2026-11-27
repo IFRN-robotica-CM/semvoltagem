@@ -34,8 +34,10 @@ void Estrategia::SeguirLinha() {
         movimento.esquerda_forte();
     } else if (sensorLinha.preto()) {
         // lembrar de implementar a estrategia da encruzilhada
-        movimento.frente();
-        delay(100);
+
+            movimento.parar();
+            delay(2000);
+        
     }
 }
 
@@ -87,7 +89,7 @@ void Estrategia::iniciar() {
 void Estrategia::executar() {
     // implementar condição para executar estrategias diferentes em determinadas condições
     // delay(500);
-    sensorCor.lerSensores();
+    SeguirLinha();
     // sensorLinha.printValores();
 
     // sensorLaser.lerLaser();
