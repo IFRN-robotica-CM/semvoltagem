@@ -1,10 +1,10 @@
 #include "robo_hardware2.h"
 
-#define ValorMotorFraco 60
+#define ValorMotorFraco 80
 #define ValorMotorMedio 70
 #define ValorMotorForte 80
 #define ASSIMETRIA 1.2
-#define Reta 100
+#define Reta 80
 
 
 class Movimento

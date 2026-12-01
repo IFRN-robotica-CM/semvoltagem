@@ -10,6 +10,8 @@ private:
     SensorLinha sensorLinha;
     Movimento movimento;
     SensorLaser sensorLaser;
+
+
     Sonar sonar;
     SensorCor sensorCor;
     
