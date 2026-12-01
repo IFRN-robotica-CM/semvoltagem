@@ -129,9 +129,15 @@ void Estrategia::executar() {
     // implementar condição para executar estrategias diferentes em determinadas condições
     // delay(500);
     sensorCor.lerSensores();
+     if (sensorCor.dirVerde() || sensorCor.esqVerde()){
+        Serial.println("viu verde");
+            
+    } else {
+        Serial.println("Não viu");
+    }
     // sensorLinha.lerSensor();
     // sensorLinha.printValores();
-    SeguirLinha();
+    
     // movimento.frente();
 
     // sensorLaser.lerLaser();
