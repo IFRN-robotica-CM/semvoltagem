@@ -2,7 +2,7 @@
 
 // sensor cor esq
 #define HE 150
-#define SE 40
+#define SE 50
 #define VE  130
 
 // sensor cor dir
