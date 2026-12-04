@@ -85,3 +85,15 @@ void SensorCor::lerSensores() {
     valorCorEsq = robo.corEsq.getHSV();
     valorCorDir = robo.corDir.getHSV();
 }
+
+void SensorCor::printValores() {
+    Serial.print("S:");
+    Serial.println(valorCorEsq.s);
+    Serial.print("V:");
+    Serial.println(valorCorEsq.v);
+    Serial.print("S:");
+    Serial.println(valorCorDir.s);
+    Serial.print("V: ");
+    Serial.println(valorCorDir.v);
+    delay(500);
+}

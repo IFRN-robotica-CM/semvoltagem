@@ -9,6 +9,7 @@ Estrategia::~Estrategia()
 }
 
 void Estrategia::SeguirLinha() {
+    sensorCor.lerSensores();
     sensorLinha.lerSensor();
     if (sensorLinha.ext_branco() || sensorLinha.branco()) {
         movimento.frente();
@@ -23,23 +24,40 @@ void Estrategia::SeguirLinha() {
         // delay(200);
         // robo.sinalizacao.desligarAmarelo();
     } else if (sensorLinha.ladoEsq_preto()) {
-
         movimento.parar();
-        delay(400);
-        movimento.frente();
-        delay(100);
-        movimento.esquerda_forte();
-        delay(200);
+
         robo.sinalizacao.ligarLedAmarelo();
+        delay(100);
+        robo.sinalizacao.desligarAmarelo();
+        if(sensorCor.esqVerde()){
+            movimento.esquerda_forte();
+            delay(1000);
+        } else {
+            movimento.frente();
+            delay(100);
+            movimento.esquerda_forte();
+            delay(200);
+            robo.sinalizacao.ligarLedAmarelo();
+
+        }
     } else if (sensorLinha.ladoDir_preto()) {
-
         movimento.parar();
-        delay(400);
-                movimento.frente();
-        delay(100);
-        movimento.direita_forte();
-        delay(200);
+
         robo.sinalizacao.ligarLedAmarelo();
+        delay(100);
+        robo.sinalizacao.desligarAmarelo();
+        if (sensorCor.dirVerde()){
+            movimento.direita_forte();
+            delay(1000);
+        }  else {
+
+            movimento.frente();
+    delay(100);
+    movimento.direita_forte();
+    delay(200);
+    robo.sinalizacao.ligarLedAmarelo();
+        }
+
     } else if (sensorLinha.maisEsq_preto()) {
         movimento.parar();
         delay(400);
@@ -54,26 +72,63 @@ void Estrategia::SeguirLinha() {
         robo.sinalizacao.ligarLedAzul();
     } else if (sensorLinha.maisEsq_branco()) {
         movimento.parar();
-        delay(400);
 
-        movimento.direita_forte();
+        robo.sinalizacao.ligarLedAmarelo();
+        delay(100);
+        robo.sinalizacao.desligarAmarelo();
+        if (sensorCor.dirVerde() && sensorCor.esqVerde()){
+                movimento.frente();
+                delay(2000);
+            
+        } else if (sensorCor.dirVerde()){
+            movimento.direita_forte();
+            delay(1000);
+        } else if(sensorCor.esqVerde()){
+            movimento.esquerda_forte();
+            delay(1000);
+        } else {
+            movimento.direita_forte();
+
+        }
+
     } else if (sensorLinha.maisDir_branco()) {
         movimento.parar();
-        delay(400);
 
-        movimento.esquerda_forte();
+        robo.sinalizacao.ligarLedAmarelo();
+        delay(100);
+        robo.sinalizacao.desligarAmarelo();
+        if (sensorCor.dirVerde() && sensorCor.esqVerde()){
+                movimento.frente();
+                delay(2000);
+            
+        } else if (sensorCor.dirVerde()){
+            movimento.direita_forte();
+            delay(1000);
+        } else if(sensorCor.esqVerde()){
+            movimento.esquerda_forte();
+            delay(1000);
+        } else {
+            movimento.esquerda_forte();
+
+        }
+
     } else if (sensorLinha.preto()) {
         // lembrar de implementar a estrategia da encruzilhada
-        movimento.frente();
+        movimento.parar();
+
         robo.sinalizacao.ligarLedAmarelo();
-        delay(200);
+        delay(100);
         robo.sinalizacao.desligarAmarelo();
-        if (sensorCor.dirVerde() || sensorCor.esqVerde()){
-            while (true)
-            {
-                movimento.direita();
-            }
+        if (sensorCor.dirVerde() && sensorCor.esqVerde()){
+                movimento.frente();
+                delay(2000);
             
+        } else if (sensorCor.dirVerde()){
+            movimento.direita_forte();
+            delay(1000);
+        } else if(sensorCor.esqVerde()){
+            movimento.esquerda_forte();
+            delay(1000);
         }
         
     }
@@ -119,7 +174,7 @@ void Estrategia:: AtravessarObstaculo(){
     
 }
 
-void Estrategia::iniciar() {
+void Estrategia::   iniciar() {
     Serial.begin(9600);
     robo.configurar(false, true);
 }    
@@ -128,15 +183,10 @@ void Estrategia::iniciar() {
 void Estrategia::executar() {
     // implementar condição para executar estrategias diferentes em determinadas condições
     // delay(500);
+    // SeguirLinha();                                                                                                                                                                                                                                                                                              
     sensorCor.lerSensores();
-     if (sensorCor.esqVerde() || sensorCor.dirVerde()){
-        Serial.println("viu verde");
-            
-    } else {
-        Serial.println("Não viu");
-    }
-    // sensorLinha.lerSensor();
-    // sensorLinha.printValores();
+    sensorLinha.lerSensor();
+    sensorLinha.printValores();
     
     // movimento.frente();
 
